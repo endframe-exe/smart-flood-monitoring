@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "author": "Group B12 (DEC0151 - NIET Greater Noida)",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": -50,
+      "left": 220,
+      "attrs": {
+        "pins": "i2c",
+        "address": "0x27"
+      }
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultrasonic1",
+      "top": 140,
+      "left": 230,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_green",
+      "top": -30,
+      "left": -240,
+      "attrs": {
+        "color": "green"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_green",
+      "top": 12,
+      "left": -140,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_yellow",
+      "top": 35,
+      "left": -240,
+      "attrs": {
+        "color": "yellow"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_yellow",
+      "top": 77,
+      "left": -140,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_red",
+      "top": 100,
+      "left": -240,
+      "attrs": {
+        "color": "red"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_red",
+      "top": 142,
+      "left": -140,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "buzzer",
+      "top": 190,
+      "left": -245,
+      "attrs": {
+        "volume": "1.0"
+      }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+
+    [ "lcd1:VCC", "esp:5V", "red", [ "h-30", "v180", "h-70" ] ],
+    [ "lcd1:GND", "esp:GND.2", "black", [ "h-40", "v-10" ] ],
+    [ "lcd1:SDA", "esp:21", "blue", [ "h-50", "v40" ] ],
+    [ "lcd1:SCL", "esp:22", "purple", [ "h-60", "v10" ] ],
+
+    [ "ultrasonic1:VCC", "esp:5V", "red", [ "v45", "h-120" ] ],
+    [ "ultrasonic1:TRIG", "esp:5", "orange", [ "v15", "h-140" ] ],
+    [ "ultrasonic1:ECHO", "esp:18", "cyan", [ "v25", "h-150" ] ],
+    [ "ultrasonic1:GND", "esp:GND.3", "black", [ "v55", "h-180" ] ],
+
+    [ "esp:25", "r_green:2", "green", [ "h-30" ] ],
+    [ "r_green:1", "led_green:A", "green", [ "h-20" ] ],
+    [ "led_green:C", "esp:GND.1", "black", [ "v15", "h-35", "v115", "h180" ] ],
+
+    [ "esp:26", "r_yellow:2", "gold", [ "h-30" ] ],
+    [ "r_yellow:1", "led_yellow:A", "gold", [ "h-20" ] ],
+    [ "led_yellow:C", "esp:GND.1", "black", [ "v15", "h-25", "v50", "h170" ] ],
+
+    [ "esp:27", "r_red:2", "magenta", [ "h-30" ] ],
+    [ "r_red:1", "led_red:A", "magenta", [ "h-20" ] ],
+    [ "led_red:C", "esp:GND.1", "black", [ "v15", "h-15", "v-10", "h160" ] ],
+
+    [ "esp:14", "buzzer:1", "violet", [ "h-40", "v100" ] ],
+    [ "buzzer:2", "esp:GND.1", "black", [ "v-20", "h120" ] ]
+  ],
+  "dependencies": {}
+}
